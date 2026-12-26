@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flyeng Career · NJ Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b10;color:#f4f6fb;font:15px system-ui;--a:#63dcff}
+main{max-width:1280px;margin:auto;padding:2vw 3vw}
+header,footer,nav,.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header{margin-bottom:20px}strong{letter-spacing:-1px;font-size:23px}
+small{color:#a7afc1;font-size:12px;letter-spacing:1px}
+button,a,select{font:inherit;color:inherit;background:#151923;border:1px solid #303642;padding:10px 16px;border-radius:30px;cursor:pointer;text-decoration:none}
+a{margin-left:auto}button:hover,a:hover,:focus-visible{outline:2px solid var(--a)}
+.active,#play{background:var(--a);color:#070c16;border-color:transparent}
+#stage{isolation:isolate;position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--a) 38%,#08091c),#090c16 72%);perspective:1400px}
+#stage:before{content:"";inset:0;position:absolute;background:radial-gradient(#ffffff30 .8px,transparent 1px) 0 0/18px 18px;mask-image:linear-gradient(black,transparent)}
+#panel{position:absolute;width:82%;aspect-ratio:1.6;top:4.4%;left:9%;border-radius:1.2vw;background:black;box-shadow:0 0 0 1px #ffffff50,0 7px 0 #313642,0 28px 55px #000b;isolation:isolate}
+#pins{position:absolute;inset:0}img{width:100%;display:block;border-radius:inherit}
+.pin{position:absolute;transform:translate(-50%,-50%);padding:0;width:clamp(23px,3vw,42px);aspect-ratio:1;color:#0b1016;background:var(--a);font-weight:750;border:2px solid white;box-shadow:0 0 0 7px #ffffff30,0 4px 15px #0009}
+.pin:after{content:attr(aria-label);position:absolute;top:125%;left:50%;transform:translateX(-50%);font-size:12px;white-space:nowrap;background:white;color:black;padding:6px 10px;border-radius:7px}
+#panel.fan{width:68%;left:16%;top:12%}
+#ghost{position:absolute;inset:0;z-index:-1;transform:translate3d(9%,3%,-95px) rotate(6deg);opacity:.48}
+#stage.flat #panel{width:90%;left:5%;top:0}
+footer{margin:18px 0}input{flex:1;min-width:80px;accent-color:var(--a)}
+nav{border-top:1px solid #303642;padding:18px 0;gap:7px}nav button{font-size:14px}
+dialog{border:1px solid #63543d;border-radius:24px;padding:24px;color:white;background:#171512;width:min(90%,540px)}
+dialog::backdrop{background:#040508db}
+#bars{height:180px;display:flex;gap:6px;align-items:end;margin:24px 0}
+#bars b{flex:1;text-align:center;background:#ffb657;color:black;border-radius:5px;padding:4px}
+#bars b.mark{background:#61efd0}
+@media(max-width:700px){main{padding:16px}header small,.pin:after{display:none}a,button,select{font-size:13px;padding:8px 10px}#stage{border-radius:9px}footer{gap:6px}#panel{border-radius:5px}nav{gap:5px}input{order:3;flex-basis:100%}}
+</style>
+<main>
+<header><strong>Flyeng Career</strong><small>PRODUCT TOUR / NJ STUDIO</small><a id="live" target="_blank" rel="noopener">Open live site ↗</a></header>
+<div id="stage"><div id="panel"><img id="ghost" alt=""><img id="screen" alt=""><div id="pins"></div></div></div>
+<footer><button id="play">▶ Play</button><button id="prev" aria-label="Previous scene">←</button><button id="next" aria-label="Next scene">→</button><input type="range" min="0" max="839" value="48" aria-label="Timeline"><select aria-label="Camera style"><option>Orbit</option><option>Flat</option><option>Deck</option></select></footer>
+<nav aria-label="Scenes"></nav>
+<div class="row"><small id="hint"></small><button id="try">Try sorting</button></div>
+<dialog><small>LOCAL SIMULATION / BUBBLE SORT</small><h2>Sort the signal</h2><div id="bars"></div><p id="status"></p><div class="row"><button id="step">Next step</button><button id="reset">Reset</button><button id="close">Close</button></div></dialog>
+</main>
+<script>
+const scenes=[
+ ['home','Home','','#6edcff',[[37,5,1]]],
+ ['courses','Courses','courses','#59ecfa',[[50,64,2]]],
+ ['learn','Curriculum','courses','#9fcaff',[[42,5,3]]],
+ ['tools','AI Lab','ai-tools','#57dcff',[[50,58,4]]],
+ ['catalog','Toolbox','ai-tools','#ad91ff',[[42,78,5]]],
+ ['code','Runforge','ai-tools/compiler','#b8fc58',[[52,68,6]]],
+ ['visual','Signal Lab','ai-tools/dsa-visualizer','#ffb855',[[13,80,7]]]
+];
+const el=s=>document.querySelector(s), panel=el('#panel'), stage=el('#stage'), screenImg=el('#screen'), slider=el('input'), mode=el('select'), dialog=el('dialog');
+const paths=scenes.map(([id])=>'screens/'+id+'.webp');
+const images=paths.map(src=>{let im=new Image();im.src=src;return im});
+let current=-1,frame=48,playing=false,origin,raf;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduced)mode.value='Flat';
+const ease=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
+function draw(f){
+ frame=f;slider.value=f;
+ const i=Math.floor(f/120), t=f%120, [,label,url,color,points]=scenes[i];
+ if(i!==current){
+  current=i;screenImg.src=paths[i];screenImg.alt='Flyeng Career '+label;
+  el('#ghost').src=paths[(i+6)%7];el('#live').href='https://flyeng-career.vercel.app/'+url;
+  document.body.style.setProperty('--a',color);
+  el('#pins').replaceChildren();
+  for(const [x,y,d] of points){
+   const b=document.createElement('button');b.className='pin';b.style.left=x+'%';b.style.top=y+'%';
+   b.textContent='+';b.ariaLabel=d===7?'Try sorting':scenes[d][1];b.onclick=()=>d===7?exercise():jump(d);el('#pins').append(b);
+  }
+  el('#hint').textContent='0'+(i+1)+' / 07    '+label+' · Select + to explore the captured screens';
+  document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('active',j===i));
+ }
+ const exit=ease((t-98)/22), enter=1-ease(t/23), turn=exit-enter, drift=Math.sin(f*Math.PI/140);
+ panel.className=mode.value==='Deck'?'fan':'';
+ stage.className=mode.value==='Flat'?'flat':'';
+ el('#ghost').hidden=mode.value!=='Deck';
+ el('#ghost').style.display=mode.value==='Deck'?'block':'none';
+ panel.style.transform=reduced?'none':mode.value==='Flat'?'translateX('+(-43*turn)+'%)':
+ 'translate3d('+(-32*turn)+'%,'+(drift*.65)+'%,0) rotateY('+(turn*38+drift*6)+'deg) rotateX('+(3*Math.cos(f/39))+'deg) rotateZ('+(mode.value==='Deck'?-4:0)+'deg)';
+ el('#pins').hidden=playing;
+}
+function pause(){cancelAnimationFrame(raf);playing=false;el('#play').textContent='▶ Play';draw(frame)}
+function jump(i){pause();draw(((i+7)%7)*120+48)}
+function tick(now){if(!playing)return;draw(Math.floor(Math.max(0,now-origin)*.06)%840);raf=requestAnimationFrame(tick)}
+el('#play').onclick=()=>{if(playing)return pause();playing=true;origin=performance.now()-frame/.06;el('#play').textContent='Ⅱ Pause';raf=requestAnimationFrame(tick)};
+el('#prev').onclick=()=>jump(current-1);el('#next').onclick=()=>jump(current+1);
+slider.oninput=()=>{const f=+slider.value;pause();draw(f)};mode.onchange=()=>draw(frame);
+scenes.forEach(([,label],i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>jump(i);el('nav').append(b)});
+let values,j,end;
+function bars(note,index=-2){
+ el('#bars').replaceChildren(...values.map((v,i)=>{const b=document.createElement('b');b.textContent=v;b.style.height=v*18+'px';if(i===index||i===index+1)b.className='mark';return b}));
+ el('#status').textContent=note;
+}
+function reset(){values=[5,8,3,6,2,9,4];j=0;end=6;el('#step').disabled=false;bars('Compare neighbors and move the larger value right.')}
+function exercise(){jump(6);reset();dialog.showModal()}
+el('#try').onclick=exercise;el('#reset').onclick=reset;el('#close').onclick=()=>dialog.close();
+el('#step').onclick=()=>{
+ const a=values[j],b=values[j+1],k=j;
+ if(a>b)[values[j],values[j+1]]=[b,a];
+ if(++j===end){j=0;end--}
+ bars(end?(a>b?'Swapped ':'Kept ')+a+' and '+b+'.':'Sorted in 21 comparisons.',k);
+ el('#step').disabled=!end;
+};
+draw(frame);
+</script>
+</html>

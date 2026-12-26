@@ -4,21 +4,29 @@
 
 **Build vertical videos with frame-driven animation, timed sound and word-aligned captions.**
 
-<a href="examples/alloy/"><img src="examples/alloy/alloy.gif" width="18%" alt="Alloy metallic ribbon loop"></a>
-<a href="examples/hello-short/"><img src="examples/hello-short/cinema.gif" width="79%" alt="Cinema timeline, route and kinetic type"></a>
+<a href="examples/alloy/"><img src="examples/alloy/alloy.gif" width="24%" alt="Alloy metallic ribbon loop"></a>
+<a href="examples/hello-short/"><img src="examples/hello-short/cinema.gif" width="72%" alt="Cinema timeline, route and kinetic type"></a>
 
 [Render Alloy](examples/alloy/) · [Render Cinema](examples/hello-short/) · [Open Cut desk](examples/hello-short/DESK.md) · [Direct a short](skills/nj-cinema-cuts/SKILL.md)
 
 [![CI](https://github.com/nikhiljangid120/nj-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/nikhiljangid120/nj-studio/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![Skills](https://img.shields.io/badge/agent_skills-11-purple.svg)](skills/README.md)
+[![Skills](https://img.shields.io/badge/agent_skills-13-purple.svg)](skills/README.md)
 
 [Quick Start](#quick-start) · [Architecture](#architecture) · [Agent Skills](#agent-skills) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
 ---
+
+## Flyeng Career interactive demo
+
+[![A guided tour of the Flyeng Career website](examples/flyeng/tour.gif)](examples/flyeng/)
+
+[Open the tour guide](examples/flyeng/) · [Visit Flyeng Career](https://flyeng-career.vercel.app/)
+
+Open `examples/flyeng/index.html` locally to explore seven captured screens, change camera styles and step through a sorting exercise. GitHub displays a silent preview above. Cut desk now offers ten transitions including hinge, dolly and diagonal.
 
 ## Why NJ Studio?
 
@@ -28,7 +36,7 @@ Use the same timing across animation, sound and captions.
 - **Broadcast audio pipeline** · TTS normalization, voice cleanup chain, micro-foley spotting, sidechain ducking, and two-pass EBU R128 mastering (`-14 LUFS`, `-1.5 dBTP`).
 - **Word-locked captions** · Aligns canonical ground-truth scripts to Whisper timestamps so spelling, numbers, and spacing stay crisp.
 - **Real web captures & codec bridge** · High-DPI Playwright captures plus automatic `.mov`/`.mkv` → browser-safe `.webm`/`.mp4` caching.
-- **11 first-party agent skills** · Ready-to-use `SKILL.md` guides so coding agents can drive every subsystem cleanly.
+- **13 first-party agent skills** · Ready-to-use `SKILL.md` guides so coding agents can drive every subsystem cleanly.
 
 ## Architecture
 
@@ -61,6 +69,8 @@ Drop any folder from [`skills/`](skills/README.md) into your coding agent's skil
 | [`nj-3d-props`](skills/nj-3d-props/SKILL.md) | Three.js documentary props, animated map timelines, `.glb` staging |
 | [`nj-render-qa`](skills/nj-render-qa/SKILL.md) | `render_cli.py` and sync, loudness, black-frame, and caption QA checklist |
 | [`nj-cinema-cuts`](skills/nj-cinema-cuts/SKILL.md) | Three-way visual comparisons, presenter layers and timed foley |
+| [`nj-product-tour`](skills/nj-product-tour/SKILL.md) | Build a clickable offline walkthrough |
+| [`nj-transition-direction`](skills/nj-transition-direction/SKILL.md) | Choose and time camera cuts |
 
 ## Quick Start
 
@@ -122,8 +132,8 @@ nj-studio/
 │   ├── v15/          # Map timeline, transitions, ambience FX
 │   ├── video/        # Subject matte helpers
 │   └── render_cli.py # CLI entry point
-├── examples/         # Alloy, Cinema, Pulse, Presenter and Cut desk
-├── skills/           # 11 original NJ Studio agent skills
+├── examples/         # Flyeng, Alloy, Cinema, Pulse, Presenter and Cut desk
+├── skills/           # 13 original NJ Studio agent skills
 ├── assets/           # Local CC0 / licensed media (gitignored)
 ├── .github/          # CI workflow, issue & PR templates
 ├── CHANGELOG.md
