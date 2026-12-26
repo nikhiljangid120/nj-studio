@@ -2,9 +2,9 @@
 
 # NJ Studio
 
-[![Cinema preview with a timeline, route and dimensional lettering](examples/hello-short/cinema.gif)](examples/hello-short/README.md)
+[![Alloy, a polished metal ribbon in motion](examples/alloy/alloy.gif)](examples/alloy)
 
-[Render Cinema](examples/hello-short/README.md) · [Open Cut desk](examples/hello-short/DESK.md) · [Direct a short](skills/nj-cinema-cuts/SKILL.md)
+[Render Alloy](examples/alloy) · [Render Cinema](examples/hello-short/README.md) · [Open Cut desk](examples/hello-short/DESK.md) · [Direct a short](skills/nj-cinema-cuts/SKILL.md)
 
 **Programmatic 9:16 video & motion-graphics engine built for developers and AI coding agents.**
 
