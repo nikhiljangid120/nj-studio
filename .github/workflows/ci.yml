@@ -20,3 +20,16 @@ jobs:
         run: pip install pytest
       - name: Run tests
         run: pytest tests/
+
+  typescript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install TypeScript
+        run: npm install --no-save typescript @types/node @types/react react three @react-three/fiber @types/three remotion
+      - name: Type-check engine primitives and camera
+        run: |
+              echo "import type { ThreeElements } from '@react-three/fiber'; declare global { namespace React { namespace JSX { interface IntrinsicElements extends ThreeElements {} } } } export {};" > r3f.d.ts && find engine/primitives engine/camera -name '*.ts' -print0 | xargs -0 npx tsc --noEmit --skipLibCheck --target es2020 --module esnext --moduleResolution bundler --allowImportingTsExtensions --jsx react-jsx --types node,react --resolveJsonModule --noImplicitAny false r3f.d.ts --esModuleInterop
