@@ -16,3 +16,4 @@
 | 8 | [`nj-web-capture`](nj-web-capture/SKILL.md) | Playwright high-DPI web captures, codec bridge, CC0 starter & SVGL fetchers |
 | 9 | [`nj-3d-props`](nj-3d-props/SKILL.md) | Three.js documentary props, animated map timelines, and `.glb` staging |
 | 10 | [`nj-render-qa`](nj-render-qa/SKILL.md) | Driving `render_cli.py` and checking sync, loudness, black frames, and captions |
+| 11 | [`nj-cinema-cuts`](nj-cinema-cuts/SKILL.md) | Comparison films, presenter layering and timed sound effects |
