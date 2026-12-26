@@ -1,0 +1,28 @@
+{
+  "name": "hello-short",
+  "private": true,
+  "dependencies": {
+    "@fontsource/barlow-condensed": "5.2.5",
+    "@remotion/cli": "4.0.514",
+    "@remotion/noise": "4.0.514",
+    "@remotion/paths": "4.0.514",
+    "@remotion/player": "4.0.514",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.514"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.18",
+    "esbuild": "0.28.1",
+    "typescript": "5.7.3"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "studio": "remotion studio studio.tsx",
+    "preview": "remotion still studio.tsx Launch out/launch.png --frame=55",
+    "render": "remotion render studio.tsx Showreel out/reel.mp4 --muted",
+    "sound": "python sound.py out/reel.mp4 out/showreel.mp4",
+    "desk": "node desk.mjs",
+    "cinema": "remotion render cinema.tsx Cinema out/cinema-raw.mp4 --muted && python sound.py out/cinema-raw.mp4 out/cinema.mp4 cinema && python verify.py out/cinema.mp4 --sound"
+  }
+}

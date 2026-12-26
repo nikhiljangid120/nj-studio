@@ -1,6 +1,8 @@
 # NJ Studio Skills
 
-10 original, first-party agent skills written directly for the **NJ Studio** engine (`engine/`). Drop any folder into your coding agent's skills directory to teach it how to drive NJ Studio end to end.
+[Cinema cuts](nj-cinema-cuts/SKILL.md) covers comparison hooks, map reveals, presenter layering and impact timing.
+
+11 original, first-party agent skills written directly for the **NJ Studio** engine (`engine/`). Drop any folder into your coding agent's skills directory to teach it how to drive NJ Studio end to end.
 
 | # | Skill | Purpose |
 |---|---|---|
