@@ -88,7 +88,6 @@ export const CameraNullRig: React.FC<CameraNullRigProps> = ({
           height: "100%",
           transformStyle: "preserve-3d",
           transform: `translate3d(${finalX}px, ${finalY}px, ${z}px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) rotateZ(${finalRotZ}deg) scale(${scale})`,
-          transition: "transform 0.05s linear",
         }}
       >
         {children}

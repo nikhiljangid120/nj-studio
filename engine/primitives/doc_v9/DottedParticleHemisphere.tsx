@@ -24,7 +24,7 @@ export const DottedParticleHemisphere: React.FC<DottedParticleHemisphereProps> =
   const countUp = Math.floor(p * 9998);
 
   const dots = React.useMemo(() => {
-    const list = [];
+    const list: Array<{ x: number; y: number; z: number; id: string }> = [];
     for (let lat = 0; lat <= 6; lat++) {
       const theta = (lat / 6) * (Math.PI / 2);
       const radius = Math.cos(theta) * 220;
