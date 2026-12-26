@@ -1,4 +1,10 @@
-# Flyeng Career interactive tour
+# Flyeng Career launch film
+
+[Download the 12-second film with sound](https://github.com/nikhiljangid120/nj-studio/raw/refs/heads/main/examples/flyeng/launch.mp4)
+
+From examples/hello-short, run `npm ci` and `npm run flyeng`. This uses the captured screens here, reconstructed pointer actions and illustrative Python output. No backend runs during the film. Edit flyeng.tsx for the shots and the flyeng cue list in sound.py for the stereo effects.
+
+## Interactive tour
 
 [Visit Flyeng Career](https://flyeng-career.vercel.app/)
 

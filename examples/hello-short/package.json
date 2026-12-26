@@ -23,6 +23,7 @@
     "render": "remotion render studio.tsx Showreel out/reel.mp4 --muted",
     "sound": "python sound.py out/reel.mp4 out/showreel.mp4",
     "desk": "node desk.mjs",
-    "cinema": "remotion render cinema.tsx Cinema out/cinema-raw.mp4 --muted && python sound.py out/cinema-raw.mp4 out/cinema.mp4 cinema && python verify.py out/cinema.mp4 --sound"
+    "cinema": "remotion render cinema.tsx Cinema out/cinema-raw.mp4 --muted && python sound.py out/cinema-raw.mp4 out/cinema.mp4 cinema && python verify.py out/cinema.mp4 --sound",
+    "flyeng": "remotion render flyeng.tsx Flyeng out/flyeng-raw.mp4 --muted && python sound.py out/flyeng-raw.mp4 out/flyeng.mp4 flyeng && python verify.py out/flyeng.mp4 --sound"
   }
 }

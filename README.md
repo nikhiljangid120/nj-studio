@@ -20,13 +20,13 @@
 
 ---
 
-## Flyeng Career interactive demo
+## Flyeng Career launch film
 
-[![A guided tour of the Flyeng Career website](examples/flyeng/tour.gif)](examples/flyeng/)
+[![Flyeng launch film with motion graphics](examples/flyeng/launch.gif)](https://github.com/nikhiljangid120/nj-studio/raw/refs/heads/main/examples/flyeng/launch.mp4)
 
-[Open the tour guide](examples/flyeng/) · [Visit Flyeng Career](https://flyeng-career.vercel.app/)
+**[Watch the MP4 with sound](https://github.com/nikhiljangid120/nj-studio/raw/refs/heads/main/examples/flyeng/launch.mp4)** · [Remotion source](examples/hello-short/flyeng.tsx) · [Interactive tour](examples/flyeng/)
 
-Open `examples/flyeng/index.html` locally to explore seven captured screens, change camera styles and step through a sorting exercise. GitHub displays a silent preview above. Cut desk now offers ten transitions including hinge, dolly and diagonal.
+A 12-second vertical edit with perspective card moves, a Runforge walkthrough and animated sorting bars. The GIF is silent. The video includes stereo effects generated from code. Run `npm run flyeng` in `examples/hello-short` after `npm ci`.
 
 ## Why NJ Studio?
 
