@@ -55,6 +55,7 @@ def test_normalize_units_and_quantities(source, expected):
         ("ICE and ImmigrationOS", "Ice and Immigration O S"),
         ("nasa and fbi", "nasa and fbi"),
         ("NASA2 XNASA FBI1", "NASA2 XNASA FBI1"),
+        ("", ""),
     ],
 )
 def test_normalize_acronyms_for_tts(source, expected):
@@ -95,3 +96,41 @@ def test_percentage_does_not_lose_its_value():
     # The current normalizer has no dedicated percentage expansion.
     # This test checks preservation, not spoken percentage formatting.
     assert normalizer.normalize_for_tts("15% of 2GB") == "15% of 2 gigabytes"
+
+
+def test_normalize_cta_polls():
+    assert normalizer.normalize_cta_polls("Comment A or B") == "Comment, letter A, or letter B,"
+    assert (
+        normalizer.normalize_cta_polls("Comment 'A' for yes, or 'B' for no.")
+        == "Comment, letter A, for yes, or letter B, for no."
+    )
+
+
+def test_strip_em_dashes():
+    assert normalizer.strip_em_dashes("Hello \u2014 world \u2013 today") == "Hello, world, today"
+
+
+def test_detect_and_assert_slop_phrases():
+    assert normalizer.detect_slop_phrases("In this video, we look at data.") == ["In this video"]
+    assert any("EM_DASH_VIOLATION" in h for h in normalizer.detect_slop_phrases("Wait \u2014 what?"))
+    with pytest.raises(ValueError, match="A6 AI-Slop Guard"):
+        normalizer.assert_no_slop_phrases("Without further ado, let's dive in.")
+    normalizer.assert_no_slop_phrases("Clean factual narration.")
+
+
+def test_normalize_micro_pauses():
+    assert normalizer.normalize_micro_pauses("First ; second : third....") == "First, second... third..."
+    assert normalizer.normalize_micro_pauses("") == ""
+
+
+def test_get_sentence_cadence():
+    assert normalizer.get_sentence_cadence("What happened?", is_punchline=True) == {"speed": 0.96, "pause_s": 0.26}
+    assert normalizer.get_sentence_cadence("Setup line.", is_punchline=False) == {"speed": 1.04, "pause_s": 0.22}
+    assert normalizer.get_sentence_cadence("Trailing", is_punchline=False) == {"speed": 1.04, "pause_s": 0.18}
+
+
+def test_chunk_text_for_tts_respects_max_chars():
+    text = " ".join(f"Sentence number {i} is short and clear." for i in range(25))
+    chunks = normalizer.chunk_text_for_tts(text, max_chars=120)
+    assert len(chunks) > 1
+    assert all(len(c) <= 120 for c in chunks)
