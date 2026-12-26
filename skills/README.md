@@ -2,7 +2,7 @@
 
 [Cinema cuts](nj-cinema-cuts/SKILL.md) covers comparison hooks, map reveals, presenter layering and impact timing.
 
-11 original, first-party agent skills written directly for the **NJ Studio** engine (`engine/`). Drop any folder into your coding agent's skills directory to teach it how to drive NJ Studio end to end.
+13 original, first-party agent skills written directly for the **NJ Studio** engine (`engine/`). Drop any folder into your coding agent's skills directory to teach it how to drive NJ Studio end to end.
 
 | # | Skill | Purpose |
 |---|---|---|
@@ -17,3 +17,5 @@
 | 9 | [`nj-3d-props`](nj-3d-props/SKILL.md) | Three.js documentary props, animated map timelines, and `.glb` staging |
 | 10 | [`nj-render-qa`](nj-render-qa/SKILL.md) | Driving `render_cli.py` and checking sync, loudness, black frames, and captions |
 | 11 | [`nj-cinema-cuts`](nj-cinema-cuts/SKILL.md) | Comparison films, presenter layering and timed sound effects |
+| 12 | [`nj-product-tour`](nj-product-tour/SKILL.md) | Interactive screen tours |
+| 13 | [`nj-transition-direction`](nj-transition-direction/SKILL.md) | Transition selection and timing |
