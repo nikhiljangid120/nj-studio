@@ -26,8 +26,17 @@ import time
 from pathlib import Path
 from typing import Dict, List, Any
 
-WORKSPACE_ROOT = Path(r".").resolve()
-ASSETS_DIR = WORKSPACE_ROOT / "assets"
+# engine/assets/index_local_vault.py -> repository root, so that
+# ``engine.paths`` imports whether this file is run as a script, as a
+# module, or loaded by path from the tests.
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from engine.paths import get_assets_dir, get_root  # noqa: E402
+
+# Kept for callers that import them; index_vault() re-reads via the
+# get_* helpers so NJ_STUDIO_ROOT is honoured regardless of the
+# launch directory.
+WORKSPACE_ROOT = get_root()
+ASSETS_DIR = get_assets_dir()
 VAULT_DIR = ASSETS_DIR / "vault"
 
 AUDIO_EXTS = {".wav", ".mp3", ".m4a", ".flac", ".aac", ".ogg"}
@@ -116,20 +125,23 @@ def categorize_file(rel_path_str: str, ext: str) -> str:
 
 def index_vault():
     """Main scanning and indexing routine."""
+    workspace_root = get_root()
+    assets_dir = get_assets_dir()
+    vault_dir = assets_dir / "vault"
     print("=================================================================")
     print("   NJ STUDIO OS v6.5.2 — UNIVERSAL ASSET VAULT AUTO-INDEXER     ")
-    print(f"   Root Target: {ASSETS_DIR}")
+    print(f"   Root Target: {assets_dir}")
     print("=================================================================")
 
-    if not ASSETS_DIR.exists():
-        print(f"[ERROR] Assets directory does not exist: {ASSETS_DIR}")
+    if not assets_dir.exists():
+        print(f"[ERROR] Assets directory does not exist: {assets_dir}")
         sys.exit(1)
 
     start_time = time.time()
     indexed_items: List[Dict[str, Any]] = []
     category_counts: Dict[str, int] = {}
 
-    for root, dirs, files in os.walk(ASSETS_DIR):
+    for root, dirs, files in os.walk(assets_dir):
         # Filter out ignored directories
         dirs[:] = [d for d in dirs if d not in IGNORE_DIRS and not d.startswith(".")]
 
@@ -146,7 +158,7 @@ def index_vault():
             if ext in BANNED_EXTENSIONS:
                 continue
 
-            rel_to_assets = file_path.relative_to(ASSETS_DIR).as_posix()
+            rel_to_assets = file_path.relative_to(assets_dir).as_posix()
             lower_rel = rel_to_assets.lower()
 
             # Strictly ignore uncleared fonts from 1 Editing Pack (enforce cleared Google Fonts only)
@@ -161,7 +173,7 @@ def index_vault():
             try:
                 stat = file_path.stat()
                 size_bytes = stat.st_size
-                rel_to_workspace = file_path.relative_to(WORKSPACE_ROOT).as_posix()
+                rel_to_workspace = file_path.relative_to(workspace_root).as_posix()
                 category = categorize_file(rel_to_assets, ext)
 
                 category_counts[category] = category_counts.get(category, 0) + 1
@@ -191,13 +203,13 @@ def index_vault():
     }
 
     # Save to assets/vault_index.json
-    out_file1 = ASSETS_DIR / "vault_index.json"
+    out_file1 = assets_dir / "vault_index.json"
     with open(out_file1, "w", encoding="utf-8") as f:
         json.dump(index_payload, f, indent=2)
 
     # Save mirror to assets/vault/vault_index.json
-    VAULT_DIR.mkdir(parents=True, exist_ok=True)
-    out_file2 = VAULT_DIR / "vault_index.json"
+    vault_dir.mkdir(parents=True, exist_ok=True)
+    out_file2 = vault_dir / "vault_index.json"
     with open(out_file2, "w", encoding="utf-8") as f:
         json.dump(index_payload, f, indent=2)
 

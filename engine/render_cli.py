@@ -11,11 +11,16 @@ import subprocess
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+_ENGINE_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(_ENGINE_DIR))
+sys.path.insert(0, str(_ENGINE_DIR.parent))
+from engine.paths import get_cache_dir, get_output_dir, get_root  # noqa: E402
 from qa.previs_cli import run_previs  # noqa: E402
 from preprocess.velocity_prep import precheck_project_clips  # noqa: E402
 
-ENGINE_ROOT = Path(r".")
+# Kept for callers that import it; main() re-reads via the get_* helpers
+# so NJ_STUDIO_ROOT is honoured regardless of the launch directory.
+ENGINE_ROOT = get_root()
 
 
 def main():
@@ -49,12 +54,12 @@ def main():
         if not args.render and not args.verify:
             return
 
-    out_dir = ENGINE_ROOT / "renders" / ep_slug
+    out_dir = get_output_dir() / ep_slug
     out_dir.mkdir(parents=True, exist_ok=True)
     final_mp4 = Path(args.out) if args.out else (out_dir / f"{ep_slug}.mp4")
 
     if args.render:
-        cache_dir = ENGINE_ROOT / "cache"
+        cache_dir = get_cache_dir()
         cache_dir.mkdir(parents=True, exist_ok=True)
         render_env = os.environ.copy()
         render_env["TEMP"] = str(cache_dir)
@@ -91,7 +96,7 @@ def main():
         qa_dir = out_dir / "qa"
         qa_dir.mkdir(parents=True, exist_ok=True)
         subprocess.run([
-            sys.executable, str(ENGINE_ROOT / "engine" / "qa" / "verify_render.py"),
+            sys.executable, str(get_root() / "engine" / "qa" / "verify_render.py"),
             "--video", str(final_mp4),
             "--qa-dir", str(qa_dir),
             "--project-dir", str(proj),
