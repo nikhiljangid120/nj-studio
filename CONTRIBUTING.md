@@ -21,3 +21,8 @@ Thanks for your interest in contributing to **NJ Studio**!
 1. Fork the repository and create a branch from `main`.
 2. Make your changes and verify them locally.
 3. Open a pull request describing what changed, why, and how you tested it.
+
+## Code of Conduct
+
+Please read and follow our [Code of Conduct](CODE_OF_CONDUCT.md) in all project spaces.
+
