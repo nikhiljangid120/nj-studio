@@ -2,6 +2,8 @@
 
 This guide covers installing the core prerequisites for **NJ Studio** on Windows, macOS, and Linux, plus running a quick first check.
 
+If a command fails, see [Troubleshooting](troubleshooting.md).
+
 ## Prerequisites
 
 - **Node.js** 18+ (includes `npm`)
