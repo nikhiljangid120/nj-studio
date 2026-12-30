@@ -3,15 +3,20 @@
 Palette Enforce CLI - NJ Studio OS v13.3
 Validates frame colors against approved theme palette.
 """
+from __future__ import annotations
+
 import argparse
 import json
+import math
+import re
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
-from typing import Dict, Any, List, Tuple
-import numpy as np
-from PIL import Image
+from typing import TYPE_CHECKING, Dict, Any, List, Tuple
+
+if TYPE_CHECKING:
+    import numpy as np
 
 
 def load_theme_tokens(path: Path) -> Dict[str, Any]:
@@ -22,7 +27,7 @@ def load_theme_tokens(path: Path) -> Dict[str, Any]:
     def extract_colors(obj):
         if isinstance(obj, dict):
             for k, v in obj.items():
-                if isinstance(v, str) and v.startswith("#") and len(v) in (4, 7):
+                if isinstance(v, str) and re.fullmatch(r"#(?:[0-9a-fA-F]{3}){1,2}", v):
                     colors.append(v.upper())
                 else:
                     extract_colors(v)
@@ -42,11 +47,15 @@ def hex_to_rgb(hex_color: str) -> Tuple[int, int, int]:
 
 def color_distance(rgb1: Tuple[int, int, int], rgb2: Tuple[int, int, int]) -> float:
     """Euclidean distance in RGB space."""
-    return np.sqrt(sum((a - b) ** 2 for a, b in zip(rgb1, rgb2)))
+    # Subtracting uint8 channels directly can wrap around.
+    return math.dist(rgb1, rgb2)
 
 
 def sample_frames(input_path: Path, num_frames: int = 20) -> List[np.ndarray]:
     """Extract sample frames as numpy arrays."""
+    import numpy as np
+    from PIL import Image
+
     frames = []
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp = Path(tmpdir)
@@ -70,27 +79,29 @@ def sample_frames(input_path: Path, num_frames: int = 20) -> List[np.ndarray]:
     return frames
 
 
+def _sample_pixels(frame: np.ndarray) -> np.ndarray:
+    import numpy as np
+
+    small = frame[::4, ::4].reshape(-1, 3)
+    indices = np.random.choice(len(small), min(5000, len(small)), replace=False)
+    return small[indices]
+
+
 def check_palette(frames: List[np.ndarray], palette: List[str], tolerance: float) -> Dict[str, Any]:
     """Check each frame for off-palette colors."""
     palette_rgb = [hex_to_rgb(c) for c in palette]
     violations = []
 
     for fi, frame in enumerate(frames):
-        h, w = frame.shape[:2]
-        # Downsample for speed
-        small = frame[::4, ::4].reshape(-1, 3)
-        # Sample pixels
-        sample_size = min(5000, len(small))
-        indices = np.random.choice(len(small), sample_size, replace=False)
-        pixels = small[indices]
-
-        for px in pixels:
-            min_dist = min(color_distance(tuple(px), pr) for pr in palette_rgb)
+        for px in _sample_pixels(frame):
+            pixel = tuple(int(c) for c in px)
+            distances = [color_distance(pixel, pr) for pr in palette_rgb]
+            min_dist = min(distances)
             if min_dist > tolerance:
                 violations.append({
                     "frame": fi,
-                    "pixel": tuple(int(c) for c in px),
-                    "nearestPalette": palette[np.argmin([color_distance(tuple(px), pr) for pr in palette_rgb])],
+                    "pixel": pixel,
+                    "nearestPalette": palette[distances.index(min_dist)],
                     "distance": round(min_dist, 1)
                 })
                 if len(violations) > 100:
@@ -134,6 +145,8 @@ Examples:
 
     print(f"Loading theme from {theme_path}...")
     theme = load_theme_tokens(theme_path)
+    if not theme["colors"]:
+        parser.error("Theme contains no valid hex colors (#RGB or #RRGGBB)")
     print(f"Palette: {len(theme['colors'])} colors")
 
     print(f"Sampling {args.frames} frames...")
