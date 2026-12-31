@@ -125,7 +125,7 @@ def generate_cue_sheet(words_path: Path, beats_path: Optional[Path], fps: int, d
                     "beat": i + 1,
                     "startFrame": i * beat_duration,
                     "endFrame": (i + 1) * beat_duration,
-                    "label": [f"Item {5-i}"] + [f"Item {4-i}", f"Item {3-i}", f"Item {2-i}", "#1"][i] if i < 4 else ["#1"]
+                    "label": f"Item {5-i}" if i < 4 else "#1"
                 })
         else:
             beat_duration = duration_frames // 3
@@ -193,7 +193,28 @@ Examples:
         print("Error: Either --beats or --duration must be provided", file=sys.stderr)
         sys.exit(2)
 
-    duration_frames = args.duration or load_beats(beats_path)[-1]["endFrame"]
+    try:
+        load_words(words_path)
+    except json.JSONDecodeError as exc:
+        print(f"Error: Invalid JSON in words file {words_path}: {exc}", file=sys.stderr)
+        sys.exit(2)
+
+    beats = []
+    if beats_path:
+        try:
+            beats = load_beats(beats_path)
+        except json.JSONDecodeError as exc:
+            print(f"Error: Invalid JSON in beats file {beats_path}: {exc}", file=sys.stderr)
+            sys.exit(2)
+        if not beats and not args.duration:
+            print(
+                "Error: Beats file contains no beats; "
+                "provide --duration or a non-empty beats file",
+                file=sys.stderr,
+            )
+            sys.exit(2)
+
+    duration_frames = args.duration or beats[-1]["endFrame"]
 
     cue_sheet = generate_cue_sheet(words_path, beats_path, args.fps, duration_frames, args.template)
 
