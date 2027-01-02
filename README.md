@@ -17,6 +17,9 @@
 [![Contributors](https://img.shields.io/github/contributors/nikhiljangid120/nj-studio?color=orange)](https://github.com/nikhiljangid120/nj-studio/graphs/contributors)
 [![Good First Issues](https://img.shields.io/github/issues/nikhiljangid120/nj-studio/good%20first%20issue?color=7057ff&label=good%20first%20issues)](https://github.com/nikhiljangid120/nj-studio/labels/good%20first%20issue)
 [![Discussions](https://img.shields.io/github/discussions/nikhiljangid120/nj-studio?color=informational)](https://github.com/nikhiljangid120/nj-studio/discussions)
+[![Stars](https://img.shields.io/github/stars/nikhiljangid120/nj-studio?style=social)](https://github.com/nikhiljangid120/nj-studio)
+
+If NJ Studio saves you editing time or inspires a short, a star helps other builders find it.
 
 [Quick Start](#quick-start) · [Architecture](#architecture) · [Agent Skills](#agent-skills) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Timing Sandbox](docs/phrasing-sandbox.html) · [Launch Kit](docs/viral-launch-kit.md) · [Acknowledgments](docs/ACKNOWLEDGMENTS.md)
 
